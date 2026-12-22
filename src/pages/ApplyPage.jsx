@@ -1,9 +1,7 @@
-import { useEffect } from 'react'
+import useSeo from '../seo/useSeo.js'
 import Apply from '../sections/Apply.jsx'
 
 export default function ApplyPage() {
-  useEffect(() => {
-    document.title = 'Open a trade account — ALQAIRA Wholesale'
-  }, [])
+  useSeo('/apply')
   return <Apply standalone />
 }

@@ -19,7 +19,7 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="process" className="scroll-mt-20 py-20 sm:py-28">
+    <section id="process" className="scroll-mt-20 border-t border-line py-20 sm:py-24">
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <h2 className="display text-4xl sm:text-5xl">How an order moves</h2>

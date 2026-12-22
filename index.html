@@ -4,38 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <!-- ============== PRIMARY ============== -->
-    <title>ALQAIRA Wholesale — Thobes, Jubbas, Kurtas &amp; Abayas by the Pack</title>
-    <meta
-      name="description"
-      content="Wholesale thobes, jubbas, kurta pajama, pathani suits and abayas for boutiques and resellers. Size-set packs, volume pricing, GST invoice, dispatch across India and the GCC."
-    />
-    <meta
-      name="keywords"
-      content="thobe wholesale India, jubba wholesale, kurta pajama wholesale, pathani suit wholesale, abaya wholesale, kids thobe wholesale, islamic clothing wholesaler, bulk thobe supplier"
-    />
-    <meta name="author" content="ALQAIRA" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <link rel="canonical" href="https://wholesale.alqaira.com/" />
-
-    <!-- ============== OPEN GRAPH ============== -->
-    <meta property="og:locale" content="en_IN" />
-    <meta property="og:site_name" content="ALQAIRA Wholesale" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://wholesale.alqaira.com/" />
-    <meta property="og:title" content="ALQAIRA Wholesale — Thobes, Jubbas &amp; Kurtas by the Pack" />
-    <meta property="og:description" content="Size-set packs, volume pricing and GST invoicing for boutiques and resellers." />
-    <meta property="og:image" content="https://wholesale.alqaira.com/banners/slide-men.jpg" />
+    <!--
+      Everything between the SEO markers is replaced per route at build time by
+      scripts/prerender.mjs (title, description, canonical, OG/Twitter, geo and
+      JSON-LD from src/seo/head.js + src/seo/schema.js). What is written here
+      is only what `npm run dev` shows.
+    -->
+    <!--SEO-->
+    <title>Jubba Wholesaler in Bhiwandi — Saudi, Moroccan, Omani &amp; Kids Jubbas | ALQAIRA</title>
+    <meta name="description" content="Jubba and thobe wholesaler in Bhiwandi: Saudi-style, Moroccan and Omani satin and kids embroidered jubbas by the size-set pack. Ready stock, GST invoice." />
+    <link rel="canonical" href="https://alqaira.com/" />
+    <!--/SEO-->
 
     <!-- ============== THEME + ICONS ============== -->
     <meta name="theme-color" content="#16183A" />
     <meta name="format-detection" content="telephone=yes" />
+    <meta http-equiv="content-language" content="en-IN" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- ============== FONTS ============== -->
+    <!-- ============== PERFORMANCE ============== -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="/site/hero-mannequins.jpg" fetchpriority="high" />
     <link
       href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -43,6 +37,14 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="max-width:760px;margin:0 auto;padding:32px 20px;font-family:system-ui,sans-serif;color:#16183A">
+        <p style="font-size:22px;font-weight:600">ALQAIRA — jubba wholesaler in Bhiwandi</p>
+        <p>Saudi-style, Moroccan and Omani satin, and kids embroidered jubbas, sold to shops and resellers by the size-set pack with a GST invoice.</p>
+        <p>H.No. 796/1, Nomani Compound, Karivali Nalapar, Bhiwandi 421302, Maharashtra · GSTIN 27AUDPH2554D1ZZ · <a href="tel:+917618094118">+91 761 809 4118</a> · <a href="https://wa.me/917618094118">WhatsApp</a></p>
+        <p><a href="/wholesale-guides">Wholesale guides</a> · <a href="/jubba-wholesale-price-list">Price list</a> · <a href="/catalogue">Catalogue</a></p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

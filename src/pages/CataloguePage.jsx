@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Search, SlidersHorizontal, X } from 'lucide-react'
 import ProductCard from '../components/ProductCard.jsx'
-import { products, marginOf } from '../data/products.js'
+import useSeo from '../seo/useSeo.js'
+import { useOrder } from '../context/OrderContext.jsx'
+import { products, productByCode, marginOf } from '../data/products.js'
 import { audiences, categories, occasions } from '../data/categories.js'
 
 const sorts = {
@@ -24,9 +26,18 @@ export default function CataloguePage() {
   const q = params.get('q') ?? ''
   const sort = sorts[params.get('sort')] ? params.get('sort') : 'featured'
 
+  useSeo('/catalogue')
+
+  // /catalogue?style=AQ-SJ-101 opens that style's drawer — the link the static
+  // product pages (/jubba/<slug>) use for "Order this style".
+  const { openProduct } = useOrder()
+  const style = params.get('style')
+  // Deps are `style` only: openProduct is rebuilt with the context value, and
+  // re-running on that would reopen the drawer the moment the buyer closes it.
   useEffect(() => {
-    document.title = 'Wholesale catalogue — ALQAIRA'
-  }, [])
+    if (style && productByCode[style]) openProduct(style)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [style])
 
   const update = (k, v) => {
     const next = new URLSearchParams(params)

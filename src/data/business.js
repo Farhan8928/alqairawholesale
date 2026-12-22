@@ -2,7 +2,8 @@
  * Everything a buyer reads as a commercial promise lives in this file:
  * contact numbers, order minimum, volume tiers, payment and dispatch terms.
  *
- * ⚠️ Apart from the phone number, every value below is a PLACEHOLDER agreed
+ * ⚠️ Apart from the phone number, address and GSTIN (all three are printed on
+ * the client's shop signboard), every value below is a PLACEHOLDER agreed
  * with nobody. Confirm each line with the client before this goes live — a wholesale buyer will hold you to a printed
  * minimum or discount, and a wrong one here is a dispute, not a typo.
  */
@@ -13,7 +14,10 @@ export const contact = {
   // Digits only, with country code — used to build wa.me links.
   whatsapp: '917618094118',
   email: 'wholesale@alqaira.com',
-  city: 'India',
+  city: 'Bhiwandi, Maharashtra',
+  // From the shop signboard (photo: public/site/shop-signboard.jpg).
+  address: 'H.No. 796/1, Nomani Compound, Karivali Nalapar, near Patra Hotel, behind Basera Hotel, Bhiwandi 421302',
+  gstin: '27AUDPH2554D1ZZ',
   hours: 'Mon–Sat · 10:00–19:00 IST'
 }
 

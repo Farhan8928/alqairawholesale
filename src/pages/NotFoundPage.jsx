@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
+import useSeo from '../seo/useSeo.js'
 
 export default function NotFoundPage() {
+  useSeo('/404', { noindex: true })
   return (
     <section className="container-x py-28 text-center">
       <p className="num text-[13px] font-semibold text-navy-900/50">404</p>

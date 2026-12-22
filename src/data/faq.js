@@ -9,7 +9,7 @@ export const faq = [
   },
   {
     q: 'What exactly is a "pack"?',
-    a: 'One piece of every size in that style’s run. A thobe pack is five pieces: lengths 52, 54, 56, 58 and 60. You can also split sizes yourself on any style — the only rule is that each style reaches at least one pack’s worth of pieces.'
+    a: 'One piece of every size in that style’s run. A thobe pack is one piece in each length of that style’s run — for most styles 50, 52, 54, 56 and 58 (TR styles run 52–58). You can also split sizes yourself on any style — the only rule is that each style reaches at least one pack’s worth of pieces.'
   },
   {
     q: 'Can I mix styles to reach the minimum?',

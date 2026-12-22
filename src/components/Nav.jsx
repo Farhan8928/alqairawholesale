@@ -9,6 +9,7 @@ import { inr } from '../data/products.js'
 const links = [
   { to: '/catalogue', label: 'Catalogue' },
   { to: '/quick-order', label: 'Quick order' },
+  { to: '/#floor', label: 'Our floor' },
   { to: '/#pricing', label: 'Pricing & terms' },
   { to: '/#private-label', label: 'Private label' },
   { to: '/#faq', label: 'FAQ' }

@@ -12,7 +12,9 @@ import { GST_RATE, MIN_ORDER_VALUE, contact, tierFor, nextTier } from '../data/b
  * the sheet having to reconcile two representations.
  */
 
-const STORAGE_KEY = 'aq-wholesale-order-v1'
+// v2: line sheet rebuilt around the client's real stock (Dec 2026); v1 codes
+// pointed at different styles.
+const STORAGE_KEY = 'aq-wholesale-order-v2'
 const OrderContext = createContext(null)
 
 function load() {

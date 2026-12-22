@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
+import useSeo from '../seo/useSeo.js'
 import { Search } from 'lucide-react'
 import QtyStepper from '../components/QtyStepper.jsx'
 import TierMeter from '../components/TierMeter.jsx'
@@ -16,9 +17,7 @@ export default function QuickOrderPage() {
   const { lines, summary, addPacks, openProduct, openSheet } = useOrder()
   const [q, setQ] = useState('')
 
-  useEffect(() => {
-    document.title = 'Quick order — ALQAIRA Wholesale'
-  }, [])
+  useSeo('/quick-order')
 
   const groups = useMemo(() => {
     const needle = q.trim().toLowerCase()
@@ -55,7 +54,15 @@ export default function QuickOrderPage() {
             <section key={g.key} className="mb-10">
               <h2 className="mb-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-navy-900/55">{g.name}</h2>
               <div className="overflow-x-auto border-y border-line">
-                <table className="w-full min-w-[640px] text-left text-[14px]">
+                <table className="w-full min-w-[640px] table-fixed text-left text-[14px]">
+                  <colgroup>
+                    <col />
+                    <col className="w-[84px]" />
+                    <col className="w-[72px]" />
+                    <col className="w-[160px]" />
+                    <col className="w-[56px]" />
+                    <col className="w-[96px]" />
+                  </colgroup>
                   <thead>
                     <tr className="border-b border-line text-[12px] text-navy-900/55">
                       <th className="py-2.5 font-medium">Style</th>
@@ -76,12 +83,12 @@ export default function QuickOrderPage() {
                       return (
                         <tr key={p.code} className={pieces ? 'bg-ivory-50' : ''}>
                           <td className="py-2.5 pr-3">
-                            <button type="button" onClick={() => openProduct(p.code)} className="flex items-center gap-3 text-left">
+                            <button type="button" onClick={() => openProduct(p.code)} className="flex min-w-0 items-center gap-3 text-left">
                               <img src={p.images[0]} alt="" loading="lazy" className="h-14 w-11 shrink-0 object-cover" />
-                              <span>
+                              <span className="min-w-0">
                                 <span className="num block text-[11px] font-semibold tracking-wider text-navy-900/50">{p.code}</span>
                                 <span className="block font-semibold hover:underline">{p.name}</span>
-                                <span className="block text-[12px] text-navy-900/55">{p.colour}</span>
+                                <span className="block truncate text-[12px] text-navy-900/55">{p.colour}</span>
                               </span>
                             </button>
                           </td>

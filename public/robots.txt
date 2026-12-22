@@ -1,4 +1,60 @@
+# ALQAIRA Wholesale — robots policy
+#
+# Everything public is crawlable. Unlike some sites we do NOT block AI
+# crawlers: a wholesaler wants to be the answer when a buyer asks ChatGPT,
+# Perplexity, Claude or Google's AI Overviews "where can I buy jubbas
+# wholesale in Bhiwandi?" — and those answers only cite pages their bots can
+# read. (Blocking a search bot such as OAI-SearchBot removes the site from
+# that engine's citations.)
+
 User-agent: *
 Allow: /
 
-Sitemap: https://wholesale.alqaira.com/sitemap.xml
+# Search + answer engines — explicitly welcome
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Bulk scrapers that send no buyers
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://alqaira.com/sitemap.xml

@@ -6,7 +6,7 @@ import { contact } from '../data/business.js'
 export default function Faq() {
   const [open, setOpen] = useState(0)
   return (
-    <section id="faq" className="scroll-mt-16 py-20 sm:py-24">
+    <section id="faq" className="scroll-mt-16 border-t border-line py-20 sm:py-24">
       <div className="container-x grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <h2 className="display text-4xl sm:text-5xl">Before you order</h2>

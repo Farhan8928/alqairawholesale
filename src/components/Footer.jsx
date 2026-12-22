@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Logo from './Logo.jsx'
 import { contact } from '../data/business.js'
 import { categories } from '../data/categories.js'
+import { guideLinks } from '../data/seoPages.js'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -11,9 +12,11 @@ export default function Footer() {
         <div className="md:col-span-4">
           <Logo light />
           <p className="mt-5 max-w-xs text-sm leading-relaxed">
-            Thobes, jubbas, kurta pajama, pathani suits and abayas, sold by the size-set pack to boutiques and
-            resellers.
+            Saudi-style, Moroccan and Omani satin, and kids embroidered jubbas, sold by the size-set pack to
+            boutiques and resellers.
           </p>
+          <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-ivory-100/55">{contact.address}</p>
+          <p className="num mt-2 text-[13px] text-ivory-100/55">GSTIN {contact.gstin}</p>
         </div>
 
         <div className="md:col-span-3">
@@ -24,6 +27,16 @@ export default function Footer() {
                 <Link to={`/catalogue?category=${c.key}`} className="hover:text-gold-light">
                   {c.name}
                 </Link>
+              </li>
+            ))}
+          </ul>
+          {/* Static guide pages (plain <a>: they are not app routes). These
+              links are how crawlers and buyers reach them from every page. */}
+          <p className="mt-8 text-[12px] font-semibold uppercase tracking-[0.18em] text-ivory-100">Wholesale guides</p>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            {guideLinks.map((g) => (
+              <li key={g.slug}>
+                <a href={`/${g.slug}`} className="hover:text-gold-light">{g.label}</a>
               </li>
             ))}
           </ul>
@@ -60,7 +73,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-ivory-100/10">
-        <div className="container-x flex flex-col gap-2 py-5 text-[12px] text-ivory-100/50 sm:flex-row sm:justify-between">
+        <div className="container-x flex flex-col gap-2 pb-24 pt-5 text-[12px] sm:pb-24 text-ivory-100/50 sm:flex-row sm:justify-between">
           <p>© {year} {contact.brand}. Trade and wholesale supply only.</p>
           <p>Prices exclude GST and freight.</p>
         </div>

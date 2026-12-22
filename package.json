@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/generate-sitemap.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/prerender.mjs && node scripts/generate-pages.mjs",
     "build:fast": "vite build",
     "preview": "vite preview",
-    "sitemap": "node scripts/generate-sitemap.mjs"
+    "pages": "node scripts/generate-pages.mjs",
+    "icons": "python3 scripts/generate-icons.py"
   },
   "dependencies": {
     "framer-motion": "11.11.17",

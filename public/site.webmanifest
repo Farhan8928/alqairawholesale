@@ -1,9 +1,18 @@
 {
-  "name": "ALQAIRA Wholesale",
+  "name": "ALQAIRA Wholesale — Jubbas by the Pack",
   "short_name": "ALQAIRA Trade",
+  "description": "Jubba and thobe wholesaler in Bhiwandi, Maharashtra. Size-set packs, GST invoice, order on WhatsApp.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#FAF6EE",
   "theme_color": "#16183A",
-  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "lang": "en-IN",
+  "categories": ["shopping", "business"],
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }

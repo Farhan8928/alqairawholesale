@@ -1,322 +1,188 @@
 /**
  * The wholesale line sheet.
  *
+ * Every style here is one the client photographed in stock (Dec 2026 shoot,
+ * sent on WhatsApp). Fabric names and size runs are taken from the client's
+ * own captions on those photos — "tr 52-58", "Lexus Japan fabric",
+ * "50*58 Saudi armani", "50*56 Morocco satin", "1*12 Unasha satin".
+ *
  * `price` is the per-piece wholesale price before tier discount and GST.
  * `mrp` is the suggested retail price we print on the tag — the gap is the
- * reseller's margin, and it is shown on every card because it is the number
- * a boutique owner actually decides on.
+ * reseller's margin, shown on every card because it is the number a boutique
+ * owner actually decides on.
  *
- * ⚠️ Prices, GSM and dispatch times are PLACEHOLDERS. Confirm with the client.
- * ⚠️ The photographs are AI-generated, carried over from the retail build.
- *    Replace them with photos of the real garments before taking an order —
- *    a bulk buyer who receives something that does not match the photo returns
- *    the whole consignment.
+ * ⚠️ Prices and MRPs are still PLACEHOLDERS. Confirm with the client, along
+ *    with each `details` line — they describe what the photos show, nothing more.
+ * ⚠️ `gsm`, `opacity` and `lining` are left out until the client confirms
+ *    them; the product drawer hides any spec that is missing rather than
+ *    printing a guess.
+ *
+ * Photos: public/products/<key>-<n>.jpg, 4:5, cropped from the client's
+ * originals to remove phone timestamps, captions and marker numbers.
  */
 
-const gallery = (key) => [1, 2, 3, 4].map((n) => `/products/${key}-${n}.jpg`)
+const gallery = (key, n) => Array.from({ length: n }, (_, i) => `/products/${key}-${i + 1}.jpg`)
 
 const READY = 'Ready stock'
-const MTO = 'Made to order'
 
 export const products = [
-  // ─────────────── Men · Thobes & Jubbas ───────────────
+  // ─────────────── Men · Saudi-style jubbas ───────────────
   {
-    code: 'AQ-TH-101',
-    name: 'Saudi Thobe',
-    category: 'thobe',
+    code: 'AQ-SJ-101',
+    slug: 'saudi-jubba-tr-fabric',
+    name: 'Saudi-style Jubba · TR',
+    category: 'saudi',
     audience: 'Men',
-    run: 'thobe',
-    colour: 'White',
-    fabric: 'TR (terry-rayon) suiting',
-    gsm: 160,
-    opacity: 'Opaque',
-    lining: 'Unlined',
-    details: 'Stand collar, concealed placket, chest pocket, two side pockets, cuffed sleeve.',
-    occasions: ['Friday', 'Everyday', 'Umrah & Travel'],
+    run: 'thobeTR',
+    colour: 'White, black, navy',
+    fabric: 'TR suiting',
+    details:
+      'Stand collar with contrast band, square metal buttons on the placket, chest pocket with metal badge, buttoned cuffs.',
+    occasions: ['Friday', 'Everyday', 'Eid'],
     price: 690,
     mrp: 1499,
     dispatch: READY,
-    images: gallery('saudi')
+    images: gallery('saudi-tr', 4)
   },
   {
-    code: 'AQ-TH-102',
-    name: 'Emirati Kandura',
-    category: 'thobe',
+    code: 'AQ-SJ-102',
+    slug: 'saudi-jubba-lexus-japan-fabric',
+    name: 'Saudi-style Jubba · Lexus Japan',
+    category: 'saudi',
     audience: 'Men',
     run: 'thobe',
-    colour: 'White',
-    fabric: 'Japanese polyester',
-    gsm: 150,
-    opacity: 'Opaque',
-    lining: 'Unlined',
-    details: 'Collarless neck with tarboosh loop, chest pocket, straight hem.',
-    occasions: ['Eid', 'Friday', 'Everyday'],
+    colour: 'Beige, cream, olive, navy, grey, black + more',
+    fabric: 'Lexus Japan fabric',
+    details:
+      'Stand collar, diamond metal buttons, chest pocket with metal badge, buttoned cuffs. Woven size label in every piece.',
+    occasions: ['Eid', 'Friday', 'Wedding & Nikah'],
     price: 740,
     mrp: 1599,
     dispatch: READY,
-    images: gallery('emirati')
+    images: gallery('saudi-lexus', 4)
   },
   {
-    code: 'AQ-TH-103',
-    name: 'Omani Dishdasha',
-    category: 'thobe',
+    code: 'AQ-SJ-103',
+    slug: 'saudi-jubba-armani-fabric',
+    name: 'Saudi-style Jubba · Armani',
+    category: 'saudi',
     audience: 'Men',
     run: 'thobe',
-    colour: 'White',
-    fabric: 'Cotton-poly blend',
-    gsm: 155,
-    opacity: 'Opaque',
-    lining: 'Unlined',
-    details: 'Round collarless neck with tassel (furakha), side pockets.',
-    occasions: ['Eid', 'Friday', 'Wedding & Nikah'],
-    price: 780,
+    colour: 'Beige',
+    fabric: 'Armani fabric',
+    details: 'Stand collar, metal buttons, chest pocket, buttoned cuffs. Packed one piece per poly bag.',
+    occasions: ['Eid', 'Friday', 'Everyday'],
+    price: 790,
     mrp: 1699,
     dispatch: READY,
-    images: gallery('omani')
+    images: gallery('saudi-armani', 2)
   },
   {
-    code: 'AQ-TH-104',
-    name: 'Moroccan Embroidered Jubba',
-    category: 'thobe',
+    code: 'AQ-SJ-104',
+    slug: 'designer-jubba-contrast-piping',
+    name: 'Designer Jubba · Contrast Piping',
+    category: 'saudi',
     audience: 'Men',
-    run: 'thobe',
-    colour: 'Ivory / gold',
-    fabric: 'Linen-look viscose',
-    gsm: 180,
-    opacity: 'Opaque',
-    lining: 'Half-lined',
-    details: 'Hand-finished gold zari on neck, placket and hem. Wide sleeve.',
-    occasions: ['Eid', 'Wedding & Nikah'],
-    price: 1450,
-    mrp: 3299,
-    dispatch: MTO,
-    images: gallery('moroccan')
-  },
-  {
-    code: 'AQ-TH-105',
-    name: 'Designer Jubba',
-    category: 'thobe',
-    audience: 'Men',
-    run: 'thobe',
-    colour: 'Navy',
-    fabric: 'Twill suiting',
-    gsm: 190,
-    opacity: 'Opaque',
-    lining: 'Unlined',
-    details: 'Band collar, tonal buttons, tailored shoulder, straight sleeve.',
+    run: 'thobeTR',
+    colour: 'Navy, black, beige',
+    fabric: 'TR suiting',
+    details: 'Contrast collar band, piped placket and cuffs, square metal buttons, piped chest pocket.',
     occasions: ['Eid', 'Wedding & Nikah', 'Friday'],
+    price: 890,
+    mrp: 1999,
+    dispatch: READY,
+    images: gallery('designer-piped', 4)
+  },
+  {
+    code: 'AQ-SJ-105',
+    slug: 'panel-embroidered-jubba',
+    name: 'Panel-embroidered Jubba',
+    category: 'saudi',
+    audience: 'Men',
+    run: 'thobe',
+    colour: 'White, beige, navy',
+    fabric: 'Fabric on request',
+    details: 'Contrast embroidered panels down the placket and sides, band collar.',
+    occasions: ['Eid', 'Wedding & Nikah'],
     price: 990,
     mrp: 2199,
     dispatch: READY,
-    images: gallery('designer')
+    images: gallery('panel-embroidered', 2)
   },
 
-  // ─────────────── Men · Sets & layers ───────────────
+  // ─────────────── Men · Satin jubbas ───────────────
   {
-    code: 'AQ-KP-201',
-    name: 'Straight-cut Kurta Pajama',
-    category: 'kurta',
+    code: 'AQ-ST-201',
+    slug: 'moroccan-satin-jubba',
+    name: 'Moroccan Satin Jubba',
+    category: 'satin',
     audience: 'Men',
-    run: 'kurta',
-    colour: 'Beige',
-    fabric: 'Cotton slub',
-    gsm: 140,
-    opacity: 'Opaque',
-    lining: 'Unlined',
-    details: 'Knee-length kurta with side slits and matching drawstring pajama.',
-    occasions: ['Friday', 'Everyday', 'Eid'],
-    price: 620,
-    mrp: 1299,
+    run: 'thobeShort',
+    colour: 'Mixed box · 10+ colours',
+    fabric: 'Satin',
+    details: 'Plain satin with fine tonal stitching at the neck. Sold in mixed-colour boxes.',
+    occasions: ['Eid', 'Friday', 'Wedding & Nikah'],
+    price: 850,
+    mrp: 1899,
     dispatch: READY,
-    images: gallery('straight')
+    images: gallery('moroccan-satin', 3)
   },
   {
-    code: 'AQ-PS-301',
-    name: 'Pathani Suit',
-    category: 'pathani',
+    code: 'AQ-ST-202',
+    slug: 'omani-satin-jubba',
+    name: 'Omani Satin Jubba',
+    category: 'satin',
     audience: 'Men',
-    run: 'kurta',
-    colour: 'Bottle green',
-    fabric: 'Cotton-poly blend',
-    gsm: 170,
-    opacity: 'Opaque',
-    lining: 'Unlined',
-    details: 'Shirt collar, epaulettes, chest pockets, with salwar.',
-    occasions: ['Eid', 'Friday', 'Everyday'],
-    price: 720,
-    mrp: 1599,
+    run: 'thobe',
+    colour: 'White, or mixed colour box',
+    fabric: 'Satin',
+    details: 'Omani cut in plain satin. Sold in all-white or mixed-colour boxes.',
+    occasions: ['Eid', 'Friday', 'Umrah & Travel'],
+    price: 820,
+    mrp: 1799,
     dispatch: READY,
-    images: gallery('pathani')
-  },
-  {
-    code: 'AQ-JK-401',
-    name: 'Nehru Waistcoat',
-    category: 'jacket',
-    audience: 'Men',
-    run: 'kurta',
-    colour: 'Navy',
-    fabric: 'Poly-viscose suiting',
-    gsm: 220,
-    opacity: 'Opaque',
-    lining: 'Fully lined',
-    details: 'Mandarin collar, five-button front, two welt pockets.',
-    occasions: ['Wedding & Nikah', 'Eid'],
-    price: 560,
-    mrp: 1199,
-    dispatch: READY,
-    images: gallery('jacket')
-  },
-
-  // ─────────────── Women ───────────────
-  {
-    code: 'AQ-AB-501',
-    name: 'Embroidered Open Abaya',
-    category: 'abaya',
-    audience: 'Women',
-    run: 'abaya',
-    colour: 'Black / gold',
-    fabric: 'Nida',
-    gsm: 130,
-    opacity: 'Opaque',
-    lining: 'Unlined',
-    details: 'Open front with gold embroidered panels, wide sleeve, matching belt.',
-    occasions: ['Eid', 'Wedding & Nikah', 'Umrah & Travel'],
-    price: 1150,
-    mrp: 2599,
-    dispatch: MTO,
-    images: gallery('women')
+    images: gallery('omani-satin', 4)
   },
 
   // ─────────────── Kids ───────────────
   {
     code: 'AQ-KD-601',
-    name: 'Kids Saudi Thobe',
+    slug: 'kids-moroccan-embroidered-jubba',
+    name: 'Kids Moroccan Embroidered Jubba',
     category: 'kids',
     audience: 'Kids',
     run: 'kids',
-    colour: 'White',
-    fabric: 'TR (terry-rayon) suiting',
-    gsm: 150,
-    opacity: 'Opaque',
-    lining: 'Unlined',
-    details: 'Stand collar, concealed placket, chest pocket.',
+    colour: 'Mixed box · gold, silver & tonal embroidery',
+    fabric: 'Satin',
+    details: 'Embroidered V-neck yoke and placket. Packed as a 1×12 size set.',
     occasions: ['Eid', 'Friday'],
-    price: 390,
-    mrp: 849,
+    price: 450,
+    mrp: 999,
     dispatch: READY,
-    images: gallery('kids-saudi')
+    images: gallery('kids-moroccan', 4)
   },
   {
     code: 'AQ-KD-602',
-    name: 'Kids Emirati Kandura',
+    slug: 'kids-unasha-embroidered-jubba',
+    name: 'Kids Unasha Embroidered Jubba',
     category: 'kids',
     audience: 'Kids',
     run: 'kids',
-    colour: 'White',
-    fabric: 'Japanese polyester',
-    gsm: 140,
-    opacity: 'Opaque',
-    lining: 'Unlined',
-    details: 'Collarless neck with tarboosh loop, chest pocket.',
-    occasions: ['Eid', 'Friday'],
-    price: 410,
-    mrp: 899,
-    dispatch: READY,
-    images: gallery('kids-emirati')
-  },
-  {
-    code: 'AQ-KD-603',
-    name: 'Kids Omani Dishdasha',
-    category: 'kids',
-    audience: 'Kids',
-    run: 'kids',
-    colour: 'White',
-    fabric: 'Cotton-poly blend',
-    gsm: 145,
-    opacity: 'Opaque',
-    lining: 'Unlined',
-    details: 'Round neck with tassel, side pockets.',
+    colour: 'Mixed box · 10 colours',
+    fabric: 'Unasha satin',
+    details: 'Bold embroidered yoke in gold, silver or tonal thread. Packed as a 1×12 size set.',
     occasions: ['Eid', 'Friday'],
     price: 430,
     mrp: 949,
     dispatch: READY,
-    images: gallery('kids-omani')
-  },
-  {
-    code: 'AQ-KD-604',
-    name: 'Kids Moroccan Jubba',
-    category: 'kids',
-    audience: 'Kids',
-    run: 'kids',
-    colour: 'Ivory / gold',
-    fabric: 'Linen-look viscose',
-    gsm: 170,
-    opacity: 'Opaque',
-    lining: 'Half-lined',
-    details: 'Gold zari on neck and placket.',
-    occasions: ['Eid', 'Wedding & Nikah'],
-    price: 690,
-    mrp: 1499,
-    dispatch: MTO,
-    images: gallery('kids-moroccan')
-  },
-  {
-    code: 'AQ-KD-605',
-    name: 'Kids Designer Jubba',
-    category: 'kids',
-    audience: 'Kids',
-    run: 'kids',
-    colour: 'Navy',
-    fabric: 'Twill suiting',
-    gsm: 180,
-    opacity: 'Opaque',
-    lining: 'Unlined',
-    details: 'Band collar, tonal buttons.',
-    occasions: ['Eid', 'Wedding & Nikah'],
-    price: 520,
-    mrp: 1149,
-    dispatch: READY,
-    images: gallery('kids-designer')
-  },
-  {
-    code: 'AQ-KD-606',
-    name: 'Kids Pathani Suit',
-    category: 'kids',
-    audience: 'Kids',
-    run: 'kids',
-    colour: 'Bottle green',
-    fabric: 'Cotton-poly blend',
-    gsm: 160,
-    opacity: 'Opaque',
-    lining: 'Unlined',
-    details: 'Shirt collar, chest pockets, with salwar.',
-    occasions: ['Eid', 'Everyday'],
-    price: 420,
-    mrp: 899,
-    dispatch: READY,
-    images: gallery('kids-pathani')
-  },
-  {
-    code: 'AQ-KD-607',
-    name: 'Kids Kurta Pajama',
-    category: 'kids',
-    audience: 'Kids',
-    run: 'kids',
-    colour: 'Beige',
-    fabric: 'Cotton slub',
-    gsm: 135,
-    opacity: 'Opaque',
-    lining: 'Unlined',
-    details: 'Straight kurta with drawstring pajama.',
-    occasions: ['Friday', 'Everyday'],
-    price: 360,
-    mrp: 799,
-    dispatch: READY,
-    images: gallery('kids-straight')
+    images: gallery('kids-unasha', 4)
   }
 ]
 
 export const productByCode = Object.fromEntries(products.map((p) => [p.code, p]))
+
+/** Static product page, generated at build time by scripts/generate-pages.mjs. */
+export const productPath = (p) => `/jubba/${p.slug}`
 
 /** Reseller margin on MRP, as a whole percent. */
 export const marginOf = (p) => Math.round(((p.mrp - p.price) / p.mrp) * 100)
